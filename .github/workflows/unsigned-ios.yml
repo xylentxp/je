@@ -62,7 +62,7 @@ jobs:
           mkdir -p build/Payload
           cp -R "$APP" build/Payload/
           cd build
-          ditto -c -k --sequesterRsrc Payload BooruViewer_unsigned.ipa
+          ditto -c -k --sequesterRsrc --keepParent Payload BooruViewer_unsigned.ipa
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
