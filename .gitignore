@@ -1,0 +1,4 @@
+.xcconfig
+*.xcconfig
+DerivedData/
+.DS_Store

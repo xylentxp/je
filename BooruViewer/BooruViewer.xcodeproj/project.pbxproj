@@ -1,0 +1,160 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        100000000000000000000001 /* BooruViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooruViewerApp.swift; sourceTree = "<group>"; };
+        100000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+        100000000000000000000003 /* BooruAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooruAPI.swift; sourceTree = "<group>"; };
+        100000000000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+        100000000000000000000005 /* CredentialsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsStore.swift; sourceTree = "<group>"; };
+        100000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        100000000000000000000007 /* Local.private.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.private.xcconfig; sourceTree = "<group>"; };
+        100000000000000000000008 /* BooruViewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BooruViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+        200000000000000000000001 /* BooruViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000001; };
+        200000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000002; };
+        200000000000000000000003 /* BooruAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000003; };
+        200000000000000000000004 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000004; };
+        200000000000000000000005 /* CredentialsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100000000000000000000005; };
+
+        300000000000000000000001 /* Sources */ = {
+            isa = PBXGroup;
+            children = (
+                100000000000000000000001,
+                100000000000000000000002,
+                100000000000000000000003,
+                100000000000000000000004,
+                100000000000000000000005
+            );
+            path = Sources;
+            sourceTree = "<group>";
+        };
+        300000000000000000000002 /* BooruViewer */ = {
+            isa = PBXGroup;
+            children = (
+                300000000000000000000001,
+                100000000000000000000006,
+                100000000000000000000007
+            );
+            sourceTree = "<group>";
+        };
+        300000000000000000000003 /* Products */ = {
+            isa = PBXGroup;
+            children = (100000000000000000000008);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        300000000000000000000004 = {
+            isa = PBXGroup;
+            children = (
+                300000000000000000000002,
+                300000000000000000000003
+            );
+            sourceTree = "<group>";
+        };
+
+        400000000000000000000001 /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                200000000000000000000001,
+                200000000000000000000002,
+                200000000000000000000003,
+                200000000000000000000004,
+                200000000000000000000005
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        400000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        400000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+
+        500000000000000000000001 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 100000000000000000000007;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                SWIFT_VERSION = 5.0;
+            };
+            name = Debug;
+        };
+        500000000000000000000002 /* Release */ = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 100000000000000000000007;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+                SWIFT_VERSION = 5.0;
+            };
+            name = Release;
+        };
+        500000000000000000000003 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 100000000000000000000007;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CODE_SIGN_STYLE = Automatic;
+                ENABLE_PREVIEWS = YES;
+                INFOPLIST_FILE = Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+                PRODUCT_BUNDLE_IDENTIFIER = private.BooruViewer;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = iphoneos;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        500000000000000000000004 /* Release */ = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 100000000000000000000007;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CODE_SIGN_STYLE = Automatic;
+                ENABLE_PREVIEWS = YES;
+                INFOPLIST_FILE = Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+                PRODUCT_BUNDLE_IDENTIFIER = private.BooruViewer;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = iphoneos;
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+        600000000000000000000001 /* Debug */ = {isa = XCConfigurationList; buildConfigurations = (500000000000000000000001, 500000000000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        600000000000000000000002 /* Debug */ = {isa = XCConfigurationList; buildConfigurations = (500000000000000000000003, 500000000000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+
+        700000000000000000000001 /* BooruViewer */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 600000000000000000000002;
+            buildPhases = (
+                400000000000000000000001,
+                400000000000000000000002,
+                400000000000000000000003
+            );
+            buildRules = ();
+            dependencies = ();
+            name = BooruViewer;
+            productName = BooruViewer;
+            productReference = 100000000000000000000008;
+            productType = "com.apple.product-type.application";
+        };
+
+        800000000000000000000001 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; TargetAttributes = {700000000000000000000001 = {CreatedOnToolsVersion = 15.0;};}; };
+            buildConfigurationList = 600000000000000000000001;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (en, Base);
+            mainGroup = 300000000000000000000004;
+            productRefGroup = 300000000000000000000003;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (700000000000000000000001);
+        };
+    };
+    rootObject = 800000000000000000000001;
+}
