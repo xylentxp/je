@@ -1,0 +1,75 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode.app
+
+      - name: Create local build configuration
+        working-directory: BooruViewer
+        env:
+          GELBOORU_API_KEY: ${{ secrets.GELBOORU_API_KEY }}
+          GELBOORU_USER_ID: ${{ secrets.GELBOORU_USER_ID }}
+          DANBOORU_API_KEY: ${{ secrets.DANBOORU_API_KEY }}
+          DANBOORU_LOGIN: ${{ secrets.DANBOORU_LOGIN }}
+          RULE34_API_KEY: ${{ secrets.RULE34_API_KEY }}
+          RULE34_USER_ID: ${{ secrets.RULE34_USER_ID }}
+          XBOORU_API_KEY: ${{ secrets.XBOORU_API_KEY }}
+          XBOORU_USER_ID: ${{ secrets.XBOORU_USER_ID }}
+        run: |
+          cat > Local.private.xcconfig <<EOF
+          GELBOORU_API_KEY = ${GELBOORU_API_KEY:-}
+          GELBOORU_USER_ID = ${GELBOORU_USER_ID:-}
+          DANBOORU_API_KEY = ${DANBOORU_API_KEY:-}
+          DANBOORU_LOGIN = ${DANBOORU_LOGIN:-}
+          RULE34_API_KEY = ${RULE34_API_KEY:-}
+          RULE34_USER_ID = ${RULE34_USER_ID:-}
+          XBOORU_API_KEY = ${XBOORU_API_KEY:-}
+          XBOORU_USER_ID = ${XBOORU_USER_ID:-}
+          EOF
+
+      - name: Archive unsigned app
+        working-directory: BooruViewer
+        run: |
+          mkdir -p ../build
+          xcodebuild \
+            -project BooruViewer.xcodeproj \
+            -scheme BooruViewer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath ../build/BooruViewer.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$(find build/BooruViewer.xcarchive/Products/Applications -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP"
+          rm -rf build/Payload build/BooruViewer_unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          ditto -c -k --sequesterRsrc Payload BooruViewer_unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BooruViewer_unsigned
+          path: |
+            build/BooruViewer_unsigned.ipa
+            build/BooruViewer.xcarchive
+          if-no-files-found: error
+          retention-days: 14
